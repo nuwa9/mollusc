@@ -1,0 +1,14 @@
+#!/bin/sh
+
+echo "Running Gradle build and tests before commit..."
+
+# Run build and test; --daemon speeds up repeat runs
+./gradlew build test --daemon
+
+if [ $? -ne 0 ]; then
+  echo "❌ Commit blocked: Gradle build or tests failed."
+  exit 1
+fi
+
+echo "✅ Build and tests passed!"
+exit 0
