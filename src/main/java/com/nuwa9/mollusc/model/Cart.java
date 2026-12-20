@@ -3,7 +3,6 @@ package com.nuwa9.mollusc.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
-
 import java.util.UUID;
 
 @Entity
@@ -58,10 +57,10 @@ public class Cart {
 
     Cart cart = (Cart) o;
 
-    return id.equals(cart.getId()) &&
-        userId.equals(cart.getUserId()) &&
-        productId.equals(cart.getProductId()) &&
-        quantity == cart.getQuantity();
+    return id.equals(cart.getId())
+        && userId.equals(cart.getUserId())
+        && productId.equals(cart.getProductId())
+        && quantity == cart.getQuantity();
   }
 
   @Override

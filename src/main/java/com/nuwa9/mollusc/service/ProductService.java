@@ -2,18 +2,16 @@ package com.nuwa9.mollusc.service;
 
 import com.nuwa9.mollusc.model.Product;
 import com.nuwa9.mollusc.repository.ProductRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 @Service
 public class ProductService {
 
-  @Autowired
-  private ProductRepository productRepository;
+  @Autowired private ProductRepository productRepository;
 
   public List<Product> findAll() {
     return productRepository.findAll();

@@ -4,7 +4,6 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-
 import java.util.Objects;
 
 @Embeddable
@@ -37,7 +36,10 @@ public class Address {
 
   @NotBlank
   @Size(max = 2)
-  @Column(name = "country_code", nullable = false, length = 2) // ISO 2-letter country code (e.g., US, CA, GB)
+  @Column(
+      name = "country_code",
+      nullable = false,
+      length = 2) // ISO 2-letter country code (e.g., US, CA, GB)
   private String countryCode;
 
   @Override
@@ -46,11 +48,11 @@ public class Address {
 
     if (!(o instanceof Address other)) return false;
 
-    return Objects.equals(this.streetLine1, other.streetLine1) &&
-        Objects.equals(this.streetLine2, other.streetLine2) &&
-        Objects.equals(this.city, other.city) &&
-        Objects.equals(this.stateProvince, other.stateProvince) &&
-        Objects.equals(this.postalCode, other.postalCode) &&
-        Objects.equals(this.countryCode, other.countryCode);
+    return Objects.equals(this.streetLine1, other.streetLine1)
+        && Objects.equals(this.streetLine2, other.streetLine2)
+        && Objects.equals(this.city, other.city)
+        && Objects.equals(this.stateProvince, other.stateProvince)
+        && Objects.equals(this.postalCode, other.postalCode)
+        && Objects.equals(this.countryCode, other.countryCode);
   }
 }

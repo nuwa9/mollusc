@@ -2,18 +2,16 @@ package com.nuwa9.mollusc.service;
 
 import com.nuwa9.mollusc.model.Cart;
 import com.nuwa9.mollusc.repository.CartRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 @Service
 public class CartService {
 
-  @Autowired
-  private CartRepository cartRepository;
+  @Autowired private CartRepository cartRepository;
 
   public List<Cart> findAll() {
     return cartRepository.findAll();

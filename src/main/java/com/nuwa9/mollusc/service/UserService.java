@@ -2,17 +2,15 @@ package com.nuwa9.mollusc.service;
 
 import com.nuwa9.mollusc.model.User;
 import com.nuwa9.mollusc.repository.UserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
 import java.time.OffsetDateTime;
 import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 @Service
 public class UserService {
 
-  @Autowired
-  private UserRepository userRepository;
+  @Autowired private UserRepository userRepository;
 
   public List<User> findAll() {
     return userRepository.findAll();

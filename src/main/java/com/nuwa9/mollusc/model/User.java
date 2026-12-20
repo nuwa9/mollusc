@@ -3,7 +3,6 @@ package com.nuwa9.mollusc.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
@@ -32,8 +31,7 @@ public class User {
 
   private OffsetDateTime createdAt;
 
-  @Embedded
-  private Address address;
+  @Embedded private Address address;
 
   public UUID getId() {
     return id;
@@ -94,13 +92,13 @@ public class User {
 
     User user = (User) o;
 
-    return id.equals(user.getId()) &&
-        email.equals(user.getEmail()) &&
-        passwordHash.equals(user.getPasswordHash()) &&
-        firstName.equals(user.getFirstName()) &&
-        lastName.equals(user.getLastName()) &&
-        createdAt.isEqual(user.getCreatedAt()) &&
-        address.equals(user.getAddress());
+    return id.equals(user.getId())
+        && email.equals(user.getEmail())
+        && passwordHash.equals(user.getPasswordHash())
+        && firstName.equals(user.getFirstName())
+        && lastName.equals(user.getLastName())
+        && createdAt.isEqual(user.getCreatedAt())
+        && address.equals(user.getAddress());
   }
 
   @Override

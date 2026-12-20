@@ -2,18 +2,16 @@ package com.nuwa9.mollusc.service;
 
 import com.nuwa9.mollusc.model.Category;
 import com.nuwa9.mollusc.repository.CategoryRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 @Service
 public class CategoryService {
 
-  @Autowired
-  private CategoryRepository categoryRepository;
+  @Autowired private CategoryRepository categoryRepository;
 
   public List<Category> findAll() {
     return categoryRepository.findAll();

@@ -1,7 +1,6 @@
 package com.nuwa9.mollusc.model;
 
 import jakarta.persistence.*;
-
 import java.util.UUID;
 
 @Entity
@@ -44,9 +43,9 @@ public class Category {
 
     Category category = (Category) o;
 
-    return id.equals(category.getId()) &&
-        name.equals(category.getName()) &&
-        parentCategoryId.equals(category.getParentCategoryId());
+    return id.equals(category.getId())
+        && name.equals(category.getName())
+        && parentCategoryId.equals(category.getParentCategoryId());
   }
 
   @Override

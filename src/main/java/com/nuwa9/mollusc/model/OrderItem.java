@@ -3,7 +3,6 @@ package com.nuwa9.mollusc.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
-
 import java.math.BigDecimal;
 import java.util.UUID;
 
@@ -25,7 +24,6 @@ public class OrderItem {
   private int quantity;
 
   private BigDecimal priceAtPurchase;
-
 
   public UUID getId() {
     return id;
@@ -70,10 +68,10 @@ public class OrderItem {
 
     OrderItem orderItem = (OrderItem) o;
 
-    return id.equals(orderItem.getId()) &&
-        orderId.equals(orderItem.getOrderId()) &&
-        productId.equals(orderItem.getProductId()) &&
-        quantity == orderItem.getQuantity() &&
-        priceAtPurchase.compareTo(orderItem.getPriceAtPurchase()) == 0;
+    return id.equals(orderItem.getId())
+        && orderId.equals(orderItem.getOrderId())
+        && productId.equals(orderItem.getProductId())
+        && quantity == orderItem.getQuantity()
+        && priceAtPurchase.compareTo(orderItem.getPriceAtPurchase()) == 0;
   }
 }

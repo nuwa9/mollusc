@@ -1,7 +1,6 @@
 package com.nuwa9.mollusc.model;
 
 import jakarta.persistence.*;
-
 import java.math.BigDecimal;
 import java.util.UUID;
 
@@ -85,13 +84,13 @@ public class Product {
 
     Product product = (Product) o;
 
-    return id.equals(product.getId()) &&
-        sku.equals(product.getSku()) &&
-        name.equals(product.getName()) &&
-        description.equals(product.getDescription()) &&
-        price.compareTo(product.getPrice()) == 0 &&
-        stockQuantity == product.getStockQuantity() &&
-        categoryId.equals(product.getCategoryId());
+    return id.equals(product.getId())
+        && sku.equals(product.getSku())
+        && name.equals(product.getName())
+        && description.equals(product.getDescription())
+        && price.compareTo(product.getPrice()) == 0
+        && stockQuantity == product.getStockQuantity()
+        && categoryId.equals(product.getCategoryId());
   }
 
   @Override
