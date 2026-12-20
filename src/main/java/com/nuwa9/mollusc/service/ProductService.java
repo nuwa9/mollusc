@@ -34,4 +34,9 @@ public class ProductService {
   public List<Product> findByCategoryId(UUID id) {
     return productRepository.findByCategoryId(id);
   }
+
+  // TODO: handle edge cases
+  public Product saveProduct(Product product) {
+    return productRepository.save(product);
+  }
 }

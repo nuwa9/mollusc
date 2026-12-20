@@ -30,4 +30,9 @@ public class OrderItemService {
   public List<OrderItem> findByProductId(UUID id) {
     return orderItemRepository.findByProductId(id);
   }
+
+  // TODO: handle edge cases
+  public OrderItem saveOrderItem(OrderItem orderItem) {
+    return orderItemRepository.save(orderItem);
+  }
 }

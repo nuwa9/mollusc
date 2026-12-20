@@ -40,4 +40,9 @@ public class OrderService {
   public List<Order> findByCreatedAtAfter(OffsetDateTime offsetDateTime) {
     return orderRepository.findByCreatedAtAfter(offsetDateTime);
   }
+
+  // TODO: handle edge cases
+  public Order saveOrder(Order order) {
+    return orderRepository.save(order);
+  }
 }

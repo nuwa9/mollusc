@@ -31,6 +31,7 @@ public class CategoryService {
     return categoryRepository.findByName(name);
   }
 
+  // TODO: handle edge cases
   public Category saveCategory(Category category) {
     return categoryRepository.save(category);
   }

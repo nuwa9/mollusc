@@ -37,4 +37,9 @@ public class UserService {
   public List<User> findByCreatedAtAfter(OffsetDateTime offsetDateTime) {
     return userRepository.findByCreatedAtAfter(offsetDateTime);
   }
+
+  // TODO: handle edge cases
+  public User saveUser(User user) {
+    return userRepository.save(user);
+  }
 }

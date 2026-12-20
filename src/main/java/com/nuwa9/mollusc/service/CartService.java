@@ -31,6 +31,7 @@ public class CartService {
     return cartRepository.findByProductId(productId);
   }
 
+  // TODO: handle edge cases
   public Cart saveCart(Cart cart) {
     return cartRepository.save(cart);
   }
