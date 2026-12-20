@@ -40,6 +40,7 @@ dependencies {
 
 tasks.named('test') {
 	dependsOn 'spotlessApply'
+	dependsOn 'installGitHooks'
 	useJUnitPlatform()
 	jvmArgs "-javaagent:${configurations.mockitoAgent.singleFile.absolutePath}"
 }
@@ -55,4 +56,22 @@ spotless {
 		trimTrailingWhitespace()
 		endWithNewline()
 	}
+}
+
+tasks.register('installGitHooks', Exec) {
+	description = 'Configures Git to use .githooks across Windows, macOS, and Linux'
+	group = 'git hooks'
+	workingDir = rootProject.projectDir
+	commandLine 'git', 'config', 'core.hooksPath', '.githooks'
+
+	doLast {
+		def hookFile = rootProject.file('.githooks/pre-commit')
+		if (hookFile.exists()) {
+			hookFile.setExecutable(true, false)
+		}
+	}
+}
+
+tasks.named('build') {
+	dependsOn 'installGitHooks'
 }

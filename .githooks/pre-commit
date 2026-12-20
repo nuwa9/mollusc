@@ -1,14 +1,25 @@
-#!/bin/sh
+#!/usr/bin/env sh
+set -e
+
+# Always run from the repository root
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+cd "$REPO_ROOT"
 
 echo "Running Gradle build and tests before commit..."
 
-# Run build and test; --daemon speeds up repeat runs
-./gradlew build test --daemon
+# Pick gradlew.bat on Windows shells (Git Bash/MSYS/Cygwin), ./gradlew on macOS/Linux/WSL
+case "$(uname -s 2>/dev/null || echo Unknown)" in
+  MINGW*|MSYS*|CYGWIN*|Windows_NT)
+    GRADLE_CMD="./gradlew.bat"
+    ;;
+  *)
+    GRADLE_CMD="./gradlew"
+    ;;
+esac
 
-if [ $? -ne 0 ]; then
+if ! "$GRADLE_CMD" build test --daemon; then
   echo "❌ Commit blocked: Gradle build or tests failed."
   exit 1
 fi
 
 echo "✅ Build and tests passed!"
-exit 0

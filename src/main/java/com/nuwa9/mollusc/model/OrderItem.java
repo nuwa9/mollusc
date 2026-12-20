@@ -74,4 +74,9 @@ public class OrderItem {
         && quantity == orderItem.getQuantity()
         && priceAtPurchase.compareTo(orderItem.getPriceAtPurchase()) == 0;
   }
+
+  @Override
+  public int hashCode() {
+    return getClass().hashCode();
+  }
 }

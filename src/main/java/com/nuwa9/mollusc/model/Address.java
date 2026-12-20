@@ -55,4 +55,9 @@ public class Address {
         && Objects.equals(this.postalCode, other.postalCode)
         && Objects.equals(this.countryCode, other.countryCode);
   }
+
+  @Override
+  public int hashCode() {
+    return getClass().hashCode();
+  }
 }
