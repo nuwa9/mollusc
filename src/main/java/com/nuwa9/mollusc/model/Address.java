@@ -9,19 +9,13 @@ import java.util.Objects;
 @Embeddable
 public class Address {
 
-  public Address(
-      String streetLine1,
-      String streetLine2,
-      String city,
-      String stateProvince,
-      String postalCode,
-      String countryCode) {
-    this.streetLine1 = streetLine1;
-    this.streetLine2 = streetLine2;
-    this.city = city;
-    this.stateProvince = stateProvince;
-    this.postalCode = postalCode;
-    this.countryCode = countryCode;
+  public Address(AddressBuilder addressBuilder) {
+    this.streetLine1 = addressBuilder.streetLine1;
+    this.streetLine2 = addressBuilder.streetLine2;
+    this.city = addressBuilder.city;
+    this.stateProvince = addressBuilder.stateProvince;
+    this.postalCode = addressBuilder.postalCode;
+    this.countryCode = addressBuilder.countryCode;
   }
 
   @NotBlank
@@ -56,6 +50,49 @@ public class Address {
       nullable = false,
       length = 2) // ISO 2-letter country code (e.g., US, CA, GB)
   private String countryCode;
+
+  public static class AddressBuilder {
+    private String streetLine1;
+    private String streetLine2;
+    private String city;
+    private String stateProvince;
+    private String postalCode;
+    private String countryCode;
+
+    public AddressBuilder streetLine1(String streetLine1) {
+      this.streetLine1 = streetLine1;
+      return this;
+    }
+
+    public AddressBuilder streetLine2(String streetLine2) {
+      this.streetLine2 = streetLine2;
+      return this;
+    }
+
+    public AddressBuilder city(String city) {
+      this.city = city;
+      return this;
+    }
+
+    public AddressBuilder stateProvince(String stateProvince) {
+      this.stateProvince = stateProvince;
+      return this;
+    }
+
+    public AddressBuilder postalCode(String postalCode) {
+      this.postalCode = postalCode;
+      return this;
+    }
+
+    public AddressBuilder countryCode(String countryCode) {
+      this.countryCode = countryCode;
+      return this;
+    }
+
+    public Address build() {
+      return new Address(this);
+    }
+  }
 
   @Override
   public boolean equals(Object o) {
