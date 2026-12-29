@@ -11,4 +11,4 @@ clean 'stage or stash these files'
 git diff --cached --check
 sh gradlew spotlessApply
 clean "review and 'git add' the reformatted files"
-sh gradlew build
+sh gradlew --configuration-cache build
