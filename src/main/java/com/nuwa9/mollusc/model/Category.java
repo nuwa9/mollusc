@@ -52,8 +52,7 @@ public class Category {
 
     Category category = (Category) o;
 
-    return id.equals(category.getId())
-        && name.equals(category.getName())
+    return name.equals(category.getName())
         && parentCategoryId.equals(category.getParentCategoryId());
   }
 

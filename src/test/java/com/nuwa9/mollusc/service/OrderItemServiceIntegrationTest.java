@@ -52,12 +52,8 @@ public class OrderItemServiceIntegrationTest {
     UUID uuid = orderItemService.saveOrderItem(orderItem).getId();
     Optional<OrderItem> fetchedOrderItem = orderItemService.findById(uuid);
 
-    fetchedOrderItem.ifPresent(presentOrderItem -> {
-      assertThat(presentOrderItem.getOrderId()).isEqualTo(orderItem.getOrderId());
-      assertThat(presentOrderItem.getPriceAtPurchase()).isEqualTo(orderItem.getPriceAtPurchase());
-      assertThat(presentOrderItem.getProductId()).isEqualTo(orderItem.getProductId());
-      assertThat(presentOrderItem.getQuantity()).isEqualTo(orderItem.getQuantity());
-    });
+    fetchedOrderItem.ifPresent(
+        presentOrderItem -> assertThat(orderItem).isEqualTo(presentOrderItem));
   }
 
   @Test
@@ -65,10 +61,7 @@ public class OrderItemServiceIntegrationTest {
     UUID uuid = orderItemService.saveOrderItem(orderItem).getOrderId();
     OrderItem fetchedOrderItem = orderItemService.findByOrderId(uuid).getFirst();
 
-    assertThat(fetchedOrderItem.getOrderId()).isEqualTo(orderItem.getOrderId());
-    assertThat(fetchedOrderItem.getPriceAtPurchase()).isEqualTo(orderItem.getPriceAtPurchase());
-    assertThat(fetchedOrderItem.getProductId()).isEqualTo(orderItem.getProductId());
-    assertThat(fetchedOrderItem.getQuantity()).isEqualTo(orderItem.getQuantity());
+    assertThat(orderItem).isEqualTo(fetchedOrderItem);
   }
 
   @Test
@@ -76,9 +69,6 @@ public class OrderItemServiceIntegrationTest {
     UUID uuid = orderItemService.saveOrderItem(orderItem).getProductId();
     OrderItem fetchedOrderItem = orderItemService.findByProductId(uuid).getFirst();
 
-    assertThat(fetchedOrderItem.getOrderId()).isEqualTo(orderItem.getOrderId());
-    assertThat(fetchedOrderItem.getPriceAtPurchase()).isEqualTo(orderItem.getPriceAtPurchase());
-    assertThat(fetchedOrderItem.getProductId()).isEqualTo(orderItem.getProductId());
-    assertThat(fetchedOrderItem.getQuantity()).isEqualTo(orderItem.getQuantity());
+    assertThat(orderItem).isEqualTo(fetchedOrderItem);
   }
 }

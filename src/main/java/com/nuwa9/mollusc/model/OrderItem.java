@@ -77,8 +77,7 @@ public class OrderItem {
 
     OrderItem orderItem = (OrderItem) o;
 
-    return id.equals(orderItem.getId())
-        && orderId.equals(orderItem.getOrderId())
+    return orderId.equals(orderItem.getOrderId())
         && productId.equals(orderItem.getProductId())
         && quantity == orderItem.getQuantity()
         && priceAtPurchase.compareTo(orderItem.getPriceAtPurchase()) == 0;

@@ -49,11 +49,7 @@ public class CartServiceIntegrationTest {
     UUID uuid = cartService.saveCart(cart).getId();
     Optional<Cart> fetchedCart = cartService.findById(uuid);
 
-    fetchedCart.ifPresent(presentCartItem -> {
-      assertThat(presentCartItem.getUserId()).isEqualTo(cart.getUserId());
-      assertThat(presentCartItem.getQuantity()).isEqualTo(cart.getQuantity());
-      assertThat(presentCartItem.getProductId()).isEqualTo(cart.getProductId());
-    });
+    fetchedCart.ifPresent(presentCartItem -> assertThat(cart).isEqualTo(presentCartItem));
   }
 
   @Test
@@ -62,19 +58,15 @@ public class CartServiceIntegrationTest {
     Cart fetchedCart = cartService.findByUserId(cart.getUserId()).getFirst();
 
     assertThat(savedCart.getId()).isNotNull();
-    assertThat(fetchedCart.getProductId()).isEqualTo(cart.getProductId());
-    assertThat(fetchedCart.getQuantity()).isEqualTo(cart.getQuantity());
-    assertThat(fetchedCart.getUserId()).isEqualTo(cart.getUserId());
+    assertThat(cart).isEqualTo(fetchedCart);
   }
 
   @Test
   void findByProductId_shouldReturnCart() {
-    cartService.saveCart(cart);
-
+    Cart savedCart = cartService.saveCart(cart);
     Cart fetchedCart = cartService.findByProductId(cart.getProductId()).getFirst();
 
-    assertThat(fetchedCart.getProductId()).isEqualTo(cart.getProductId());
-    assertThat(fetchedCart.getQuantity()).isEqualTo(cart.getQuantity());
-    assertThat(fetchedCart.getUserId()).isEqualTo(cart.getUserId());
+    assertThat(savedCart.getId()).isNotNull();
+    assertThat(cart).isEqualTo(fetchedCart);
   }
 }

@@ -64,12 +64,7 @@ public class OrderServiceIntegrationTest {
     UUID uuid = orderService.saveOrder(order).getId();
     Optional<Order> fetchedOrder = orderService.findById(uuid);
 
-    fetchedOrder.ifPresent(presentOrder -> {
-      assertThat(presentOrder.getId()).isEqualTo(order.getId());
-      assertThat(presentOrder.getCreatedAt()).isEqualTo(order.getCreatedAt());
-      assertThat(presentOrder.getStatus()).isEqualTo(order.getStatus());
-      assertThat(presentOrder.getTotalAmount()).isEqualTo(order.getTotalAmount());
-    });
+    fetchedOrder.ifPresent(presentOrder -> assertThat(order).isEqualTo(presentOrder));
   }
 
   @Test
@@ -78,9 +73,7 @@ public class OrderServiceIntegrationTest {
     Order fetchedOrder = orderService.findByUserId(order.getUserId()).getFirst();
 
     assertThat(fetchedOrder.getId()).isNotNull();
-    assertThat(fetchedOrder.getCreatedAt()).isEqualTo(savedOrder.getCreatedAt());
-    assertThat(fetchedOrder.getStatus()).isEqualTo(savedOrder.getStatus());
-    assertThat(fetchedOrder.getTotalAmount()).isEqualTo(savedOrder.getTotalAmount());
+    assertThat(savedOrder).isEqualTo(fetchedOrder);
   }
 
   @Test

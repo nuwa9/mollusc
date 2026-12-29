@@ -10,6 +10,10 @@ plugins {
 group = 'com.nuwa9'
 version = '0.0.1-SNAPSHOT'
 
+configurations {
+    mockitoAgent
+}
+
 java {
 	toolchain {
 		languageVersion = JavaLanguageVersion.of(21)
@@ -29,10 +33,29 @@ dependencies {
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
 	testRuntimeOnly 'com.h2database:h2'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    testImplementation(libs.mockito)
+    mockitoAgent(libs.mockito) {
+        transitive = false
+    }
+}
+
+abstract class MockitoAgentProvider implements CommandLineArgumentProvider {
+    @InputFiles
+    @PathSensitive(PathSensitivity.RELATIVE)
+    abstract ConfigurableFileCollection getAgentJar()
+
+    @Override
+    Iterable<String> asArguments() {
+        ["-javaagent:${agentJar.asPath}"]
+    }
 }
 
 tasks.named('test') {
 	useJUnitPlatform()
+    jvmArgumentProviders.add(objects.newInstance(MockitoAgentProvider).tap {
+        agentJar.from(configurations.mockitoAgent)
+    })
 }
 
 spotless {

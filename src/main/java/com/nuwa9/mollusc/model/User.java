@@ -102,8 +102,7 @@ public class User {
 
     User user = (User) o;
 
-    return id.equals(user.getId())
-        && email.equals(user.getEmail())
+    return email.equals(user.getEmail())
         && passwordHash.equals(user.getPasswordHash())
         && firstName.equals(user.getFirstName())
         && lastName.equals(user.getLastName())

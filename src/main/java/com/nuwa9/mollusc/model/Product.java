@@ -93,8 +93,7 @@ public class Product {
 
     Product product = (Product) o;
 
-    return id.equals(product.getId())
-        && sku.equals(product.getSku())
+    return sku.equals(product.getSku())
         && name.equals(product.getName())
         && description.equals(product.getDescription())
         && price.compareTo(product.getPrice()) == 0

@@ -66,8 +66,7 @@ public class Cart {
 
     Cart cart = (Cart) o;
 
-    return id.equals(cart.getId())
-        && userId.equals(cart.getUserId())
+    return userId.equals(cart.getUserId())
         && productId.equals(cart.getProductId())
         && quantity == cart.getQuantity();
   }

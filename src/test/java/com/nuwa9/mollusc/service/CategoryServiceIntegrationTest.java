@@ -45,10 +45,7 @@ public class CategoryServiceIntegrationTest {
     UUID uuid = categoryService.saveCategory(category).getId();
     Optional<Category> fetchedCategory = categoryService.findById(uuid);
 
-    fetchedCategory.ifPresent(presentCategory -> {
-      assertThat(presentCategory.getName()).isEqualTo(category.getName());
-      assertThat(presentCategory.getParentCategoryId()).isEqualTo(category.getParentCategoryId());
-    });
+    fetchedCategory.ifPresent(presentCategory -> assertThat(category).isEqualTo(presentCategory));
   }
 
   @Test

@@ -74,8 +74,7 @@ public class Order {
 
     Order order = (Order) o;
 
-    return id.equals(order.getId())
-        && userId.equals(order.getUserId())
+    return userId.equals(order.getUserId())
         && totalAmount.compareTo(order.getTotalAmount()) == 0
         && status == order.getStatus()
         && createdAt.isEqual(order.getCreatedAt());
