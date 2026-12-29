@@ -31,7 +31,7 @@ public class CartServiceIntegrationTest {
   }
 
   @Test
-  void findAllCarts_ShouldReturnCarts() {
+  void findAllCarts_shouldReturnCarts() {
     Cart otherCart = new Cart();
     otherCart.setUserId(UUID.randomUUID());
     otherCart.setProductId(UUID.randomUUID());
@@ -45,7 +45,7 @@ public class CartServiceIntegrationTest {
   }
 
   @Test
-  void findCartById_ShouldReturnCart() {
+  void findCartById_shouldReturnCart() {
     UUID uuid = cartService.saveCart(cart).getId();
     Optional<Cart> fetchedCart = cartService.findById(uuid);
 
@@ -57,7 +57,7 @@ public class CartServiceIntegrationTest {
   }
 
   @Test
-  void findByUserId_ShouldReturnCart() {
+  void findByUserId_shouldReturnCart() {
     Cart savedCart = cartService.saveCart(cart);
     Cart fetchedCart = cartService.findByUserId(cart.getUserId()).getFirst();
 
@@ -68,7 +68,7 @@ public class CartServiceIntegrationTest {
   }
 
   @Test
-  void findByProductId_ShouldReturnCart() {
+  void findByProductId_shouldReturnCart() {
     cartService.saveCart(cart);
 
     Cart fetchedCart = cartService.findByProductId(cart.getProductId()).getFirst();

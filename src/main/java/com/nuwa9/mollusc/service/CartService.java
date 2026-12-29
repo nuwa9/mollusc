@@ -21,12 +21,12 @@ public class CartService {
     return cartRepository.findById(id);
   }
 
-  public List<Cart> findByUserId(UUID userId) {
-    return cartRepository.findByUserId(userId);
-  }
-
   public List<Cart> findByProductId(UUID productId) {
     return cartRepository.findByProductId(productId);
+  }
+
+  public List<Cart> findByUserId(UUID userId) {
+    return cartRepository.findByUserId(userId);
   }
 
   // TODO: handle edge cases

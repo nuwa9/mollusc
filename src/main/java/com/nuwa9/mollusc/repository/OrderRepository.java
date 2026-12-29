@@ -11,11 +11,10 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface OrderRepository extends JpaRepository<Order, UUID> {
 
+  List<Order> findAllByCreatedAtBetween(
+      OffsetDateTime offsetDateTimeStart, OffsetDateTime offsetDateTimeEnd);
+
   List<Order> findByUserId(UUID id);
 
   List<Order> findByStatus(OrderStatus orderStatus);
-
-  List<Order> findByCreatedAt(OffsetDateTime offsetDateTime);
-
-  List<Order> findByCreatedAtAfter(OffsetDateTime offsetDateTime);
 }

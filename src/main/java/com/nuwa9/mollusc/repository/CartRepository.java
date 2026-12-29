@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface CartRepository extends JpaRepository<Cart, UUID> {
 
-  List<Cart> findByUserId(UUID userId);
+  List<Cart> findByProductId(UUID productId);
 
-  List<Cart> findByProductId(UUID productID);
+  List<Cart> findByUserId(UUID userId);
 }

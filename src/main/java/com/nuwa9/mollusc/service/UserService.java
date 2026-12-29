@@ -16,6 +16,11 @@ public class UserService {
     return userRepository.findAll();
   }
 
+  public List<User> findAllByCreatedAtBetween(
+      OffsetDateTime offsetDateTimeStart, OffsetDateTime offsetDateTimeEnd) {
+    return userRepository.findAllByCreatedAtBetween(offsetDateTimeStart, offsetDateTimeEnd);
+  }
+
   public List<User> findByEmail(String email) {
     return userRepository.findByEmail(email);
   }
@@ -26,14 +31,6 @@ public class UserService {
 
   public List<User> findByLastName(String lastName) {
     return userRepository.findByLastName(lastName);
-  }
-
-  public List<User> findByCreatedAt(OffsetDateTime offsetDateTime) {
-    return userRepository.findByCreatedAt(offsetDateTime);
-  }
-
-  public List<User> findByCreatedAtAfter(OffsetDateTime offsetDateTime) {
-    return userRepository.findByCreatedAtAfter(offsetDateTime);
   }
 
   // TODO: handle edge cases

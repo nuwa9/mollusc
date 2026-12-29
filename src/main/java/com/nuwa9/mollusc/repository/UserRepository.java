@@ -10,13 +10,12 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface UserRepository extends JpaRepository<User, UUID> {
 
+  List<User> findAllByCreatedAtBetween(
+      OffsetDateTime offsetDateTimeStart, OffsetDateTime offsetDateTimeEnd);
+
   List<User> findByEmail(String email);
 
   List<User> findByFirstName(String firstName);
 
   List<User> findByLastName(String lastName);
-
-  List<User> findByCreatedAt(OffsetDateTime offsetDateTime);
-
-  List<User> findByCreatedAtAfter(OffsetDateTime offsetDateTime);
 }
