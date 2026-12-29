@@ -1,25 +1,14 @@
 #!/usr/bin/env sh
 set -e
-
-# Always run from the repository root
-REPO_ROOT="$(git rev-parse --show-toplevel)"
-cd "$REPO_ROOT"
-
-echo "Running Gradle build and tests before commit..."
-
-# Pick gradlew.bat on Windows shells (Git Bash/MSYS/Cygwin), ./gradlew on macOS/Linux/WSL
-case "$(uname -s 2>/dev/null || echo Unknown)" in
-  MINGW*|MSYS*|CYGWIN*|Windows_NT)
-    GRADLE_CMD="./gradlew.bat"
-    ;;
-  *)
-    GRADLE_CMD="./gradlew"
-    ;;
-esac
-
-if ! "$GRADLE_CMD" build test --daemon; then
-  echo "❌ Commit blocked: Gradle build or tests failed."
+cd "$(git rev-parse --show-toplevel)"
+clean() {
+  git diff --quiet && [ -z "$(git ls-files -o --exclude-standard)" ] && return
+  echo "Commit rejected: $1" >&2
+  git status -s >&2
   exit 1
-fi
-
-echo "✅ Build and tests passed!"
+}
+clean 'stage or stash these files'
+git diff --cached --check
+sh gradlew spotlessApply
+clean "review and 'git add' the reformatted files"
+sh gradlew build

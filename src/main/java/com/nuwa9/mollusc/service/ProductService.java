@@ -17,20 +17,20 @@ public class ProductService {
     return productRepository.findAll();
   }
 
-  public Optional<Product> findById(UUID id) {
-    return productRepository.findById(id);
+  public List<Product> findByCategoryId(UUID id) {
+    return productRepository.findByCategoryId(id);
   }
 
-  public Optional<Product> findBySku(UUID sku) {
-    return productRepository.findBySku(sku);
+  public Optional<Product> findById(UUID id) {
+    return productRepository.findById(id);
   }
 
   public List<Product> findByName(String name) {
     return productRepository.findByName(name);
   }
 
-  public List<Product> findByCategoryId(UUID id) {
-    return productRepository.findByCategoryId(id);
+  public Optional<Product> findBySku(UUID sku) {
+    return productRepository.findBySku(sku);
   }
 
   // TODO: handle edge cases

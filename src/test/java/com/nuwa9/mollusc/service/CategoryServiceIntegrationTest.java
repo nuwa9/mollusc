@@ -53,26 +53,35 @@ public class CategoryServiceIntegrationTest {
 
   @Test
   void findCategoriesByParentCategoryId_shouldReturnCategories() {
-    UUID parentUUID = categoryService.saveCategory(category).getId();
+    UUID parentUuid = categoryService.saveCategory(category).getId();
 
     Category firstChildCategory = new Category();
     Category secondChildCategory = new Category();
 
-    firstChildCategory.setParentCategoryId(parentUUID);
-    secondChildCategory.setParentCategoryId(parentUUID);
+    firstChildCategory.setParentCategoryId(parentUuid);
+    secondChildCategory.setParentCategoryId(parentUuid);
     categoryService.saveCategory(firstChildCategory);
 
-    UUID secondChildUUID = categoryService.saveCategory(secondChildCategory).getId();
+    UUID secondChildUuid = categoryService.saveCategory(secondChildCategory).getId();
     Category grandChildCategory = new Category();
 
-    grandChildCategory.setParentCategoryId(secondChildUUID);
+    grandChildCategory.setParentCategoryId(secondChildUuid);
     grandChildCategory.setName(UUID.randomUUID().toString().replace("-", ""));
     categoryService.saveCategory(grandChildCategory);
 
-    List<Category> fetchedChildren = categoryService.findByParentCategoryId(parentUUID);
-    List<Category> fetchedGrandChildren = categoryService.findByParentCategoryId(secondChildUUID);
+    List<Category> fetchedChildren = categoryService.findByParentCategoryId(parentUuid);
+    List<Category> fetchedGrandChildren = categoryService.findByParentCategoryId(secondChildUuid);
 
     assertThat(fetchedChildren.size()).isEqualTo(2);
     assertThat(fetchedGrandChildren.getFirst().getName()).isEqualTo(grandChildCategory.getName());
+  }
+
+  @Test
+  void findCategoryByName_shouldReturnCategory() {
+    categoryService.saveCategory(category);
+    List<Category> fetchedCategories = categoryService.findByName(category.getName());
+
+    assertThat(fetchedCategories.size()).isEqualTo(1);
+    assertThat(fetchedCategories.getFirst().getName()).isEqualTo(category.getName());
   }
 }

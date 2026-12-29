@@ -1,0 +1,21 @@
+#!/usr/bin/env sh
+set -e
+cd "$(git rev-parse --show-toplevel)"
+die() {
+  echo "Push rejected: $1" >&2
+  exit 1
+}
+clean() {
+  [ -z "$(git status --porcelain)" ] || die "$1"
+}
+head=$(git rev-parse HEAD) push=
+while read -r _ sha _; do
+  case $sha in *[!0]*) ;; *) continue ;; esac # deletion
+  [ "$(git rev-parse "$sha^{commit}")" = "$head" ] || die 'check it out first'
+  push=1
+done
+[ "$push" ] || exit 0
+clean 'commit or stash your changes'
+sh gradlew spotlessApply
+clean 'commit the reformatted files'
+sh gradlew build

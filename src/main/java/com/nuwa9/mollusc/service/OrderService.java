@@ -19,24 +19,21 @@ public class OrderService {
     return orderRepository.findAll();
   }
 
-  public Optional<Order> findById(UUID id) {
-    return orderRepository.findById(id);
+  public List<Order> findAllByCreatedAtBetween(
+      OffsetDateTime offsetDateTimeStart, OffsetDateTime offsetDateTimeEnd) {
+    return orderRepository.findAllByCreatedAtBetween(offsetDateTimeStart, offsetDateTimeEnd);
   }
 
-  public List<Order> findByUserId(UUID id) {
-    return orderRepository.findByUserId(id);
+  public Optional<Order> findById(UUID id) {
+    return orderRepository.findById(id);
   }
 
   public List<Order> findByStatus(OrderStatus orderStatus) {
     return orderRepository.findByStatus(orderStatus);
   }
 
-  public List<Order> findByCreatedAt(OffsetDateTime offsetDateTime) {
-    return orderRepository.findByCreatedAt(offsetDateTime);
-  }
-
-  public List<Order> findByCreatedAtAfter(OffsetDateTime offsetDateTime) {
-    return orderRepository.findByCreatedAtAfter(offsetDateTime);
+  public List<Order> findByUserId(UUID id) {
+    return orderRepository.findByUserId(id);
   }
 
   // TODO: handle edge cases

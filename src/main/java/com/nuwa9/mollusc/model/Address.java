@@ -59,9 +59,13 @@ public class Address {
 
   @Override
   public boolean equals(Object o) {
-    if (this == o) return true;
+    if (this == o) {
+      return true;
+    }
 
-    if (!(o instanceof Address other)) return false;
+    if (!(o instanceof Address other)) {
+      return false;
+    }
 
     return Objects.equals(this.streetLine1, other.streetLine1)
         && Objects.equals(this.streetLine2, other.streetLine2)

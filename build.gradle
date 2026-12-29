@@ -1,9 +1,10 @@
 plugins {
 	id 'java'
+	id 'checkstyle'
 	id 'org.springframework.boot' version '4.1.1'
 	id 'io.spring.dependency-management' version '1.1.7'
-	id 'com.diffplug.spotless' version '8.12.0' // Latest 8.x for Gradle 8.14+ / 9.x
-	id 'com.github.spotbugs' version '6.5.15'   // Supports Java 21+ bytecode
+	id 'com.diffplug.spotless' version '8.12.0'
+	id 'com.github.spotbugs' version '6.5.15'
 }
 
 group = 'com.nuwa9'
@@ -19,55 +20,60 @@ repositories {
 	mavenCentral()
 }
 
-configurations {
-	mockitoAgent
-}
-
 dependencies {
-	developmentOnly 'org.springframework.boot:spring-boot-docker-compose'
-	implementation 'org.postgresql:postgresql'
 	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
 	implementation 'org.springframework.boot:spring-boot-starter-web'
-	runtimeOnly 'com.h2database:h2'
+	implementation 'org.postgresql:postgresql'
+	developmentOnly 'org.springframework.boot:spring-boot-docker-compose'
 	testImplementation 'org.springframework.boot:spring-boot-starter-test'
+	testRuntimeOnly 'com.h2database:h2'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-	testImplementation 'org.springframework.boot:spring-boot-starter-test'
-	mockitoAgent('org.mockito:mockito-core') {
-		transitive = false
-	}
 }
 
 tasks.named('test') {
-	dependsOn 'spotlessApply'
-	dependsOn 'installGitHooks'
 	useJUnitPlatform()
-	jvmArgs "-javaagent:${configurations.mockitoAgent.singleFile.absolutePath}"
-}
-
-spotbugs {
-	ignoreFailures = false // Fails `./gradlew check` if bugs are found
 }
 
 spotless {
 	java {
-		googleJavaFormat() // Automatically pulls a modern version supporting Java 21+ syntax
-		removeUnusedImports()
-		trimTrailingWhitespace()
-		endWithNewline()
+		googleJavaFormat()
+	}
+}
+
+def checkstyleVersion = '14.4.0'
+def checkstyleJar = configurations.detachedConfiguration(
+		dependencies.create("com.puppycrawl.tools:checkstyle:${checkstyleVersion}"))
+checkstyleJar.transitive = false
+
+checkstyle {
+	toolVersion = checkstyleVersion
+	config = resources.text.fromArchiveEntry(checkstyleJar, 'google_checks.xml')
+	configProperties['org.checkstyle.google.suppressionfilter.config'] =
+			file('config/checkstyle/suppressions.xml').path
+	maxWarnings = 0
+}
+
+tasks.withType(com.github.spotbugs.snom.SpotBugsTask).configureEach {
+	reports.create('html') {
+		required = true
 	}
 }
 
 tasks.register('installGitHooks', Exec) {
-	description = 'Configures Git to use .githooks across Windows, macOS, and Linux'
 	group = 'git hooks'
-	workingDir = rootProject.projectDir
-	commandLine 'git', 'config', 'core.hooksPath', '.githooks'
+	description = 'Points Git at .githooks and makes the hooks executable'
 
+	def gitDir = file('.git')
+	def hooks = files('.githooks/pre-commit', '.githooks/pre-push')
+
+	onlyIf {
+		gitDir.exists()
+	}
+	commandLine 'git', 'config', 'core.hooksPath', '.githooks'
 	doLast {
-		def hookFile = rootProject.file('.githooks/pre-commit')
-		if (hookFile.exists()) {
-			hookFile.setExecutable(true, false)
+		hooks.each { hook ->
+			hook.setExecutable(true, false)
 		}
 	}
 }

@@ -1,0 +1,17 @@
+root = true
+
+[*.java]
+indent_style = space
+indent_size = 2
+ij_continuation_indent_size = 4
+max_line_length = 100
+
+# No wildcard imports
+ij_java_use_single_class_imports = true
+ij_java_class_count_to_use_import_on_demand = 999
+ij_java_names_count_to_use_import_on_demand = 999
+ij_java_packages_to_use_import_on_demand = unset
+
+# Google order: static imports, blank line, then the rest, each sorted
+ij_java_layout_static_imports_separately = true
+ij_java_imports_layout = $*,|,*
