@@ -1,10 +1,11 @@
 plugins {
-	id 'java'
-	id 'checkstyle'
-	id 'org.springframework.boot' version '4.1.1'
-	id 'io.spring.dependency-management' version '1.1.7'
-	id 'com.diffplug.spotless' version '8.12.0'
-	id 'com.github.spotbugs' version '6.5.15'
+    id 'java'
+    id 'checkstyle'
+    id 'org.springframework.boot' version '4.1.1'
+    id 'io.spring.dependency-management' version '1.1.7'
+    id 'com.diffplug.spotless' version '8.12.0'
+    id 'com.github.spotbugs' version '6.5.15'
+    id 'jacoco'
 }
 
 group = 'com.nuwa9'
@@ -15,24 +16,24 @@ configurations {
 }
 
 java {
-	toolchain {
-		languageVersion = JavaLanguageVersion.of(21)
-	}
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
 }
 
 repositories {
-	mavenCentral()
+    mavenCentral()
 }
 
 dependencies {
-	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-	implementation 'org.springframework.boot:spring-boot-starter-validation'
-	implementation 'org.springframework.boot:spring-boot-starter-web'
-	implementation 'org.postgresql:postgresql'
-	developmentOnly 'org.springframework.boot:spring-boot-docker-compose'
-	testImplementation 'org.springframework.boot:spring-boot-starter-test'
-	testRuntimeOnly 'com.h2database:h2'
-	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.postgresql:postgresql'
+    developmentOnly 'org.springframework.boot:spring-boot-docker-compose'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'com.h2database:h2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
     testImplementation(libs.mockito)
     mockitoAgent(libs.mockito) {
@@ -52,55 +53,71 @@ abstract class MockitoAgentProvider implements CommandLineArgumentProvider {
 }
 
 tasks.named('test') {
-	useJUnitPlatform()
+    useJUnitPlatform()
     jvmArgumentProviders.add(objects.newInstance(MockitoAgentProvider).tap {
         agentJar.from(configurations.mockitoAgent)
     })
+    finalizedBy jacocoTestReport
+}
+
+jacoco {
+    reportsDirectory = layout.projectDirectory.dir("reports")
+}
+
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required.set(false)
+        html.required.set(true)
+    }
+
+    afterEvaluate {
+        classDirectories.setFrom(files(classDirectories.files.collect {
+            fileTree(dir: it, exclude: [
+                    "com/nuwa9/mollusc/model",
+                    "com/nuwa9/mollusc/MolluscApplication.class"
+            ])
+        }))
+    }
 }
 
 spotless {
-	java {
-		googleJavaFormat()
-	}
+    java {
+        googleJavaFormat()
+    }
 }
 
 def checkstyleVersion = '14.4.0'
 def checkstyleJar = configurations.detachedConfiguration(
-		dependencies.create("com.puppycrawl.tools:checkstyle:${checkstyleVersion}"))
+        dependencies.create("com.puppycrawl.tools:checkstyle:${checkstyleVersion}"))
 checkstyleJar.transitive = false
 
 checkstyle {
-	toolVersion = checkstyleVersion
-	config = resources.text.fromArchiveEntry(checkstyleJar, 'google_checks.xml')
-	configProperties['org.checkstyle.google.suppressionfilter.config'] =
-			file('config/checkstyle/suppressions.xml').path
-	maxWarnings = 0
-}
-
-tasks.withType(com.github.spotbugs.snom.SpotBugsTask).configureEach {
-	reports.create('html') {
-		required = true
-	}
+    toolVersion = checkstyleVersion
+    config = resources.text.fromArchiveEntry(checkstyleJar, 'google_checks.xml')
+    configProperties['org.checkstyle.google.suppressionfilter.config'] =
+            file('config/checkstyle/suppressions.xml').path
+    maxWarnings = 0
 }
 
 tasks.register('installGitHooks', Exec) {
-	group = 'git hooks'
-	description = 'Points Git at .githooks and makes the hooks executable'
+    group = 'git hooks'
+    description = 'Points Git at .githooks and makes the hooks executable'
 
-	def gitDir = file('.git')
-	def hooks = files('.githooks/pre-commit', '.githooks/pre-push')
+    def gitDir = file('.git')
+    def hooks = files('.githooks/pre-commit', '.githooks/pre-push')
 
-	onlyIf {
-		gitDir.exists()
-	}
-	commandLine 'git', 'config', 'core.hooksPath', '.githooks'
-	doLast {
-		hooks.each { hook ->
-			hook.setExecutable(true, false)
-		}
-	}
+    onlyIf {
+        gitDir.exists()
+    }
+    commandLine 'git', 'config', 'core.hooksPath', '.githooks'
+    doLast {
+        hooks.each { hook ->
+            hook.setExecutable(true, false)
+        }
+    }
 }
 
 tasks.named('build') {
-	dependsOn 'installGitHooks'
+    dependsOn 'installGitHooks'
 }
