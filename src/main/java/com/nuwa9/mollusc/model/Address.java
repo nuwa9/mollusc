@@ -9,6 +9,21 @@ import java.util.Objects;
 @Embeddable
 public class Address {
 
+  public Address(
+      String streetLine1,
+      String streetLine2,
+      String city,
+      String stateProvince,
+      String postalCode,
+      String countryCode) {
+    this.streetLine1 = streetLine1;
+    this.streetLine2 = streetLine2;
+    this.city = city;
+    this.stateProvince = stateProvince;
+    this.postalCode = postalCode;
+    this.countryCode = countryCode;
+  }
+
   @NotBlank
   @Size(max = 100)
   @Column(name = "street_line1", nullable = false, length = 100)
